@@ -74,7 +74,14 @@ zstyle ':omz:update' mode auto      # update automatically without asking
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git history aws extract rclone)
+plugins=(git history aws extract rclone fzf)
+
+# Use fdfind for fzf file/directory search (ignores hidden & gitignored files by default)
+if command -v fdfind >/dev/null 2>&1; then
+  export FZF_DEFAULT_COMMAND='fdfind --type f --strip-cwd-prefix'
+  export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+  export FZF_ALT_C_COMMAND='fdfind --type d --strip-cwd-prefix'
+fi
 
 source $ZSH/oh-my-zsh.sh
 
